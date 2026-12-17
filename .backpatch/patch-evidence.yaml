@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 3.4.10.1-backpatch-00001
+baseline: v3.4.10+backpatch.baseline
+fixes:
+  - cve: CVE-2024-32007
+    upstream_fix_url: https://github.com/apache/cxf/commit/d1d77c34c199c2c87ebcfe23e3c81dccfe2e2473
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-32007
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-cxf/commit/744f175
+    basis: backport
+    artifacts:
+      - org.apache.cxf:cxf-rt-rs-security-jose
+    note: New in this release; ported onto 3.4.10; fixed at 3.4.10.1-backpatch-00001 (backpatch-cxf@744f175).
+tests:
+  commit: 744f175844ddc4e10b7bb542e1aaa52fdc25ad53
+  command: mvn -B -T1 -pl rt/rs/security/jose-parent/jose,core,rt/rs/client,systests/jaxws -am -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
+  report: cxf-rt-rs-security-jose-3.4.10.1-backpatch-00001-tests.zip
+  report_sha256: b2e55e3b3c507a4143fa210245311d1256ebbf19b49067fe31b511bb35a29c5e
+  result: pass
+  note: "3489 tests at the patch commit, 3 of them skipped by the suite, 3 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.apache.cxf.systest.jaxws.OASISCatalogTest#testWSDLPublishSamePath (red at the baseline 3.4.10 and at 00001 for the same cause: fetches a schema from the live apache.org URL, which now answers HTTP 301 with an empty body (Premature end of file); external site, unchanged upstream code; evidence-00001-baseline/README.txt, evidence-00001-counter/TEST-org.apache.cxf.systest.jaxws.OASISCatalogTest.xml); org.apache.cxf.systest.jaxws.OASISCatalogTest#testWSDLPublishWithCatalogs (red at the baseline 3.4.10 and at 00001 for the same cause: fetches a schema from the live apache.org URL, which now answers HTTP 301 with an empty body (Premature end of file); external site, unchanged upstream code; evidence-00001-baseline/README.txt, evidence-00001-counter/TEST-org.apache.cxf.systest.jaxws.OASISCatalogTest.xml); org.apache.cxf.systest.jaxws.OASISCatalogTest#testWSDLPublishWithCatalogsRewritePaths (red at the baseline 3.4.10 and at 00001 for the same cause: fetches a schema from the live apache.org URL, which now answers HTTP 301 with an empty body (Premature end of file); external site, unchanged upstream code; evidence-00001-baseline/README.txt, evidence-00001-counter/TEST-org.apache.cxf.systest.jaxws.OASISCatalogTest.xml). Built and tested on Zulu 8.0.382 (Central's cxf-rt-rs-security-jose-3.4.10.jar has Java 8 class files, Build-Jdk-Spec 1.8), Maven. Release note: decrypting a PBES2 JWE whose p2c header is above 1000000 now fails with JoseException unless rs.security.decryption.max.pbes2.count (or the new PbesHmacAesWrapKeyDecryptionAlgorithm constructor) raises the limit (upstream's default)."
